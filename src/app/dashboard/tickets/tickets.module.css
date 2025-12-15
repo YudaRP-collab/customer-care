@@ -63,12 +63,9 @@
   font-size: 14px;
 }
 
-.menuItem:hover {
-  background: #ff4d00;
-}
-
-.active {
-  background: #ff4d00;
+.menuItem:hover, 
+.menuItem.active {
+  background: #ff4D00;
 }
 
 .subMenu {

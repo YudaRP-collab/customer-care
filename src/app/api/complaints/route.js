@@ -11,10 +11,10 @@ export async function GET() {
 
 export async function POST(req) {
   try {
-    const { name, email, category, description } = await req.json();
+    const { name, email, classification, organisasi, description, status } = await req.json();
     const [result] = await pool.query(
-      "INSERT INTO complaints (name, email, category, description) VALUES (?, ?, ?, ?)",
-      [name, email, category, description]
+      "INSERT INTO complaints (name, email, classification, organisasi, description, status) VALUES (?, ?, ?, ?, ?, ?)",
+      [name, email, classification, organisasi, description, status]
     );
     const [row] = await pool.query("SELECT * FROM complaints WHERE id = ?", [result.insertId]);
     return new Response(JSON.stringify(row[0]), { status: 200 });
@@ -25,10 +25,10 @@ export async function POST(req) {
 
 export async function PUT(req) {
   try {
-    const { id, name, email, category, description, status } = await req.json();
+    const { id, name, email, classification, organisasi, description, status } = await req.json();
     await pool.query(
-      "UPDATE complaints SET name=?, email=?, category=?, description=?, status=?, update_at=CURRENT_TIMESTAMP WHERE id=?",
-      [name, email, category, description, status, id]
+      "UPDATE complaints SET name=?, email=?, classification=?, organisasi=?, description=?, status=?, update_at=CURRENT_TIMESTAMP WHERE id=?",
+      [name, email, classification, organisasi, description, status, id]
     );
     return new Response(JSON.stringify({ message: "Updated" }), { status: 200 });
   } catch (err) {

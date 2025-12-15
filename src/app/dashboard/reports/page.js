@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter } from "next/navigation";
+import { useRouter, usePathname } from "next/navigation";
 import {
   Home,
   Ticket,
@@ -46,6 +46,7 @@ const formatDisplayDate = (date) => {
 
 export default function ReportsPage() {
   const router = useRouter();
+  const pathname = usePathname();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [filterDate, setFilterDate] = useState("");
   const [rows, setRows] = useState([]);
@@ -199,7 +200,7 @@ export default function ReportsPage() {
             <Ticket size={18} />
             <span>Tickets</span>
           </button>
-          <button onClick={() => router.push("/dashboard/reports")} className={styles.menuItem}>
+          <button onClick={() => router.push("/dashboard/reports")} className={`${styles.menuItem} ${pathname ==="/dashboard/reports" ? styles.active : "" }`}>
             <BarChart size={18} />
             <span>Reports</span>
           </button>

@@ -54,8 +54,9 @@
   transition: background 0.2s ease;
 }
 
-.menuItem:hover {
-  background: #ff4d00;
+.menuItem:hover, 
+.menuItem.active {
+  background: #ff4D00;
 }
 
 .active {

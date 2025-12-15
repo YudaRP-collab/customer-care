@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import {
   Home,
   Ticket,
@@ -25,6 +25,7 @@ export default function TicketsPage() {
   // ============================================================
   const [role, setRole] = useState(null);
   const [username, setUsername] = useState("");
+  const pathname = usePathname();
   const [loadingUser, setLoadingUser] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -314,7 +315,9 @@ const handleUploadExcel = async (e) => {
         <nav className={styles.menu}>
           <button
             onClick={() => router.push("/dashboard")}
-            className={styles.menuItem}
+            className={`${styles.menuItem} ${
+              pathname === "/dashboard" ? styles.active : ""
+            }`}
           >
             <Home size={18} />
             <span>Dashboard</span>
@@ -322,7 +325,9 @@ const handleUploadExcel = async (e) => {
 
           <button
             onClick={() => router.push("/dashboard/tickets")}
-            className={styles.menuItem}
+            className={`${styles.menuItem} ${
+              pathname === "/dashboard/tickets" ? styles.active : ""
+            }`}
           >
             <Ticket size={18} />
             <span>Tickets</span>

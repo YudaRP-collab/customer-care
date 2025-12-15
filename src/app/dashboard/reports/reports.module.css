@@ -85,9 +85,12 @@
   cursor: pointer;
   transition: all 0.3s ease;
 }
-.menuItem:hover {
-  background: #ff4d00;
+
+.menuItem:hover, 
+.menuItem.active {
+  background: #ff4D00;
 }
+
 .active {
   background: rgba(255, 255, 255, 0.25);
   font-weight: 600;

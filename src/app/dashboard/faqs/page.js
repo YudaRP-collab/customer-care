@@ -14,6 +14,7 @@ import {
   Search,
   Plus,
 } from "lucide-react";
+import Image from "next/image";
 import styles from "./faqs.module.css";
 
 export default function FAQPage() {
@@ -70,7 +71,7 @@ export default function FAQPage() {
     { name: "Dashboard", icon: Home, path: "/dashboard" },
     { name: "Tickets", icon: Ticket, path: "/dashboard/tickets" },
     { name: "Reports", icon: BarChart, path: "/dashboard/reports", roles: ["admin", "operator", "validator", "approver", "solver"] },
-    { name: "Complaint", icon: CircleAlert, path: "/dashboard/complaints", roles: ["admin", "operator", "validator", "approver", "solver"] },
+    { name: "Complaints", icon: CircleAlert, path: "/dashboard/complaints" },
     { name: "FAQ", icon: HelpCircle, path: "/dashboard/faqs" },
     { name: "User Management", icon: Folder, path: "/dashboard/usermanagement", roles: ["admin", "operator"] },
   ];
@@ -80,8 +81,16 @@ export default function FAQPage() {
       {/* SIDEBAR */}
       <aside className={`${styles.sidebar} ${sidebarOpen ? styles.open : ""}`}>
         <div className={styles.sidebarHeader}>
-          <h2>O - CARE</h2>
-          <button className={styles.closeBtn} onClick={() => setSidebarOpen(false)}>✕</button>
+          <Image 
+            src="/image/logoOcare.png" 
+            alt="O-Care Logo" 
+            width={120} 
+            height={40} 
+            style={{ objectFit: "contain" }}
+          />
+          <button className={styles.closeBtn} onClick={() => setSidebarOpen(false)}>
+            ✕
+          </button>
         </div>
         <nav className={styles.menu}>
           {menuItems.map((item) => {

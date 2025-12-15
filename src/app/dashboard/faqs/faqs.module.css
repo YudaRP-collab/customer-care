@@ -52,8 +52,9 @@
   font-weight: 500;
 }
 
-.menuItem:hover {
-  background: #ff4d00;
+.menuItem:hover, 
+.menuItem.active {
+  background: #ff4D00;
 }
 
 .logoutSection {

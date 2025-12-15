@@ -54,8 +54,10 @@
   cursor: pointer;
   transition: background 0.2s ease;
 }
-.menuItem:hover {
-  background: #ff4d00;
+
+.menuItem:hover, 
+.menuItem.active {
+  background: #ff4D00;
 }
 
 .logoutSection {
@@ -106,7 +108,7 @@
 /* === FORM CARD (USER) === */
 .formCard {
   background: #0098b0;
-  color: #fff;
+  color: #000000;
   border-radius: 16px;
   padding: 20px;
   max-width: 500px;
