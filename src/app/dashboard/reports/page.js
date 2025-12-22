@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { useRouter, usePathname } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   Home,
   Ticket,
@@ -17,6 +17,7 @@ import * as XLSX from "xlsx";
 import jsPDF from "jspdf";
 import "jspdf-autotable";
 import styles from "./reports.module.css";
+import Image from "next/image";
 
 // ===== Helper: format tanggal lokal untuk MySQL DATETIME =====
 const formatLocalDate = (date) => {
@@ -46,7 +47,6 @@ const formatDisplayDate = (date) => {
 
 export default function ReportsPage() {
   const router = useRouter();
-  const pathname = usePathname();
   const [isSidebarOpen, setIsSidebarOpen] = useState(true);
   const [filterDate, setFilterDate] = useState("");
   const [rows, setRows] = useState([]);
@@ -87,9 +87,11 @@ export default function ReportsPage() {
   }, []);
 
   // ===== Filter by Month =====
-  const filteredRows = rows.filter((r) =>
-    filterDate ? String(r.created).startsWith(filterDate) : true
-  );
+  const filteredRows = rows.filter((r) => {
+  if (!filterDate) return true;
+  const month = String(new Date(r.created).getMonth() + 1).padStart(2, "0");
+  return month === filterDate;
+});
 
   // ===== Export Excel =====
   const exportToExcel = () => {
@@ -187,7 +189,15 @@ export default function ReportsPage() {
   return (
     <div className={styles.container}>
       <aside className={`${styles.sidebar} ${isSidebarOpen ? styles.open : ""}`}>
-        <div className={styles.logo}>O - CARE</div>
+        <div className={styles.logo}>
+          <Image 
+            src="/image/logoOcare.png" 
+            alt="O-Care Logo" 
+            width={120} 
+            height={40} 
+            style={{ objectFit: "contain" }}
+          /> 
+        </div>
         <button className={styles.closeBtn} onClick={() => setIsSidebarOpen(false)}>
           <span className={styles.closeIcon}>×</span>
         </button>
@@ -200,7 +210,7 @@ export default function ReportsPage() {
             <Ticket size={18} />
             <span>Tickets</span>
           </button>
-          <button onClick={() => router.push("/dashboard/reports")} className={`${styles.menuItem} ${pathname ==="/dashboard/reports" ? styles.active : "" }`}>
+          <button onClick={() => router.push("/dashboard/reports")} className={styles.menuItem}>
             <BarChart size={18} />
             <span>Reports</span>
           </button>
@@ -356,9 +366,8 @@ export default function ReportsPage() {
                           title="Delete"
                           className={styles.deleteBtn}
                           onClick={() => handleDelete(row.id)}
-                          style={{ marginLeft: "6px" }}
-                        >
-                          <Trash2 size={14} />
+                          >
+                          Delete
                         </button>
                       </td>
                     </tr>

@@ -20,7 +20,7 @@ export default function ComplaintPage() {
     name: "", email: "", classification: "", organisasi: "", description: "", status: "Pending"
   });
 
-  // Daftar role yang punya akses penuh (seperti admin)
+  // Daftar role yang punya akses 
   const fullAccessRoles = ["admin", "validator", "approver", "solver", "operator"];
 
   // Role yang boleh akses User Management
@@ -177,14 +177,14 @@ export default function ComplaintPage() {
           <button className={styles.menuToggle} onClick={() => setSidebarOpen(true)}>
             <Menu size={22} />
           </button>
-          <h1>Complaint Page ({role})</h1>
+          <h1>Complaint Page </h1>
         </header>
 
         <section className={styles.contentBox}>
           {/* === Jika bukan role dengan full access === */}
           {!hasFullAccess && (
             <div className={styles.formCard}>
-              <h2>Submit a Complaint</h2>
+              <h2>Buat Komplain</h2>
               <div className={styles.formGroup}>
                 <label>Name</label>
                 <input
@@ -205,7 +205,8 @@ export default function ComplaintPage() {
               </div>
               <div className={styles.formGroup}>
                 <label>Klasifikasi</label>
-                <select
+                <select 
+                  
                   value={newComplaint.classification}
                   onChange={e => setNewComplaint({ ...newComplaint, classification: e.target.value })}
                 >
@@ -236,6 +237,7 @@ export default function ComplaintPage() {
               <div className={styles.formGroup}>
                 <label>Organisasi</label>
                 <select
+                  className="text-black !text-black bg-mainBlue !bg-mainBlue"
                   value={newComplaint.organisasi}
                   onChange={e => setNewComplaint({ ...newComplaint, organisasi: e.target.value })}
                 >
@@ -328,17 +330,29 @@ export default function ComplaintPage() {
               <div className={styles.tableHeader}>
                 <h2>Complaint List User</h2>
                 <div className={styles.filterBox}>
-                  <Filter size={16} />
-                  <select
-                    value={filter}
-                    onChange={e => setFilter(e.target.value)}
-                    className={styles.filterDropdown}
-                  >
-                    <option>Filter By Date/Month</option>
-                    <option>October 2025</option>
-                    <option>September 2025</option>
-                  </select>
-                </div>
+                <Filter size={16} />
+
+                <select
+                  value={filter}
+                  onChange={(e) => setFilter(e.target.value)}
+                  className={styles.filterDropdown}
+                >
+                  <option value="">Filter By Month</option>
+
+                  {Array.from({ length: 12 }, (_, i) => {
+                    const month = String(i + 1).padStart(2, "0");
+
+                    return (
+                      <option key={month} value={`2025-${month}`}>
+                        {new Date(2025, i).toLocaleString("en-US", {
+                          month: "long",
+                          
+                        })}
+                      </option>
+                    );
+                  })}
+                </select>
+              </div>
               </div>
 
               <div className={styles.tableWrapper}>

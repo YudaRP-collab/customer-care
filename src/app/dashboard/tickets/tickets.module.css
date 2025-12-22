@@ -2,7 +2,7 @@
   display: flex;
   height: 100vh;
   font-family: "Poppins", sans-serif;
-  background: #f2f4f6;
+  background: #d3d3d3;
   overflow: hidden;
 }
 
@@ -59,12 +59,16 @@
   color: #ffffff;
   border-radius: 8px;
   cursor: pointer;
-  transition: background 0.2s ease;
+  transition: background-color 0.2s ease;
   font-size: 14px;
 }
 
-.menuItem:hover, 
+.menuItem:hover,
 .menuItem.active {
+  background-color: #ff4D00;
+}
+
+.active {
   background: #ff4D00;
 }
 
@@ -264,12 +268,12 @@
 
 /* ===== USER FORM ===== */
 .formContainer {
-  background: #0098b0;
+  background: #ffffff;
   padding: 25px;
   border-radius: 12px;
   width: 100%;
   max-width: 800px;
-  color: #fff;
+  color: #000000;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -337,8 +341,9 @@
   inset: 0;
   background: rgba(0, 0, 0, 0.5);
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
+  padding: 15px 0;
   z-index: 999;
 }
 
@@ -349,9 +354,20 @@
   border-radius: 12px;
   width: 95%;
   max-width: 450px;
+  max-height: calc(100vh - 30px);
   box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
   animation: fadeIn 0.3s ease;
+
+  overflow-y: auto;                 
+  -webkit-overflow-scrolling: touch; 
+  scrollbar-width: none;            
 }
+
+/* ✅ Hide scrollbar */
+.modalContent::-webkit-scrollbar {
+  display: none;
+}
+
 
 .modalHeader {
   display: flex;

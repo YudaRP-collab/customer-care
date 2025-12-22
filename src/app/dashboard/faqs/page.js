@@ -14,8 +14,8 @@ import {
   Search,
   Plus,
 } from "lucide-react";
-import Image from "next/image";
 import styles from "./faqs.module.css";
+import Image from "next/image";
 
 export default function FAQPage() {
   const router = useRouter();
@@ -71,7 +71,7 @@ export default function FAQPage() {
     { name: "Dashboard", icon: Home, path: "/dashboard" },
     { name: "Tickets", icon: Ticket, path: "/dashboard/tickets" },
     { name: "Reports", icon: BarChart, path: "/dashboard/reports", roles: ["admin", "operator", "validator", "approver", "solver"] },
-    { name: "Complaints", icon: CircleAlert, path: "/dashboard/complaints" },
+    { name: "Complaint", icon: CircleAlert, path: "/dashboard/complaints", roles: ["admin", "operator", "validator", "approver", "solver"] },
     { name: "FAQ", icon: HelpCircle, path: "/dashboard/faqs" },
     { name: "User Management", icon: Folder, path: "/dashboard/usermanagement", roles: ["admin", "operator"] },
   ];
@@ -82,15 +82,13 @@ export default function FAQPage() {
       <aside className={`${styles.sidebar} ${sidebarOpen ? styles.open : ""}`}>
         <div className={styles.sidebarHeader}>
           <Image 
-            src="/image/logoOcare.png" 
-            alt="O-Care Logo" 
-            width={120} 
-            height={40} 
-            style={{ objectFit: "contain" }}
-          />
-          <button className={styles.closeBtn} onClick={() => setSidebarOpen(false)}>
-            ✕
-          </button>
+                      src="/image/logoOcare.png" 
+                      alt="O-Care Logo" 
+                      width={120} 
+                      height={40} 
+                      style={{ objectFit: "contain" }}
+                    /> 
+          <button className={styles.closeBtn} onClick={() => setSidebarOpen(false)}>✕</button>
         </div>
         <nav className={styles.menu}>
           {menuItems.map((item) => {

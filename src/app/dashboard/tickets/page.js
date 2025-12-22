@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 import {
   Home,
   Ticket,
@@ -17,6 +17,7 @@ import {
 import * as XLSX from "xlsx";
 import styles from "./tickets.module.css";
 import Image from "next/image";
+
 export default function TicketsPage() {
   const router = useRouter();
 
@@ -25,7 +26,6 @@ export default function TicketsPage() {
   // ============================================================
   const [role, setRole] = useState(null);
   const [username, setUsername] = useState("");
-  const pathname = usePathname();
   const [loadingUser, setLoadingUser] = useState(true);
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
@@ -233,10 +233,9 @@ const handleUploadExcel = async (e) => {
       alert("Gagal update!");
     }
   };
-
-  // ============================================================
+  
   // ✅ FORM USER
-  // ============================================================
+
   const handleChange = (e) => {
     const { name, value, files } = e.target;
     setFormData({
@@ -315,9 +314,7 @@ const handleUploadExcel = async (e) => {
         <nav className={styles.menu}>
           <button
             onClick={() => router.push("/dashboard")}
-            className={`${styles.menuItem} ${
-              pathname === "/dashboard" ? styles.active : ""
-            }`}
+            className={styles.menuItem}
           >
             <Home size={18} />
             <span>Dashboard</span>
@@ -325,9 +322,7 @@ const handleUploadExcel = async (e) => {
 
           <button
             onClick={() => router.push("/dashboard/tickets")}
-            className={`${styles.menuItem} ${
-              pathname === "/dashboard/tickets" ? styles.active : ""
-            }`}
+            className={styles.menuItem}
           >
             <Ticket size={18} />
             <span>Tickets</span>

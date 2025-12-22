@@ -58,13 +58,9 @@
   transition: background 0.2s ease;
 }
 
-.menuItem:hover, 
-.menuItem.active {
+.menuItem:hover,
+.menuItem:active {
   background: #ff4D00;
-}
-
-.active {
-  background: #0098b0;
 }
 
 .subMenu {

@@ -154,8 +154,8 @@ export default function DashboardPage() {
             <Menu size={22} />
           </button>
           <div className={styles.userInfo}>
-            <span>👋 {username}</span>
-            <p className={styles.role}>{role}</p>
+            <span>👤 {username}</span>
+            <p className={styles.role}>Role: {role}</p>
           </div>
         </header>
 
@@ -163,14 +163,7 @@ export default function DashboardPage() {
           <h1>Welcome to O-Care Dashboard</h1>
           <p>Kelola semua aktivitas layanan pelanggan dengan mudah dan cepat.</p>
 
-          {/* ================= KPI CARDS ================= */}
-          <div className={styles.dashboardGrid}>
-            <div className={styles.card}><ListChecks size={30} /><h3>New Tickets</h3></div>
-            <div className={styles.card}><FolderOpen size={30} /><h3>In Progress</h3></div>
-            <div className={styles.card}><CheckCircle size={30} /><h3>Resolved</h3></div>
-          </div>
 
-          <br />
 
           {/* ================= CHARTS GRID ================= */}
           <div className={styles.chartsGrid}>
@@ -190,19 +183,19 @@ export default function DashboardPage() {
 
             {/* ✅ CHART 2 */}
             <div className={styles.chartCard}>
-              <h2 className={styles.chartTitle}>Jumlah Report Per Bulan</h2>
+              <h2 className={styles.chartTitle}>Jumlah Tiket Per Bulan</h2>
               <RBarChart width={320} height={260} data={monthlyData}>
                 <XAxis dataKey="month" />
                 <YAxis />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="total" fill="#0088FE" />
+                <Bar dataKey="total" fill="#fe0000ff" />
               </RBarChart>
             </div>
 
             {/* ✅ CHART 3 */}
             <div className={styles.chartCard}>
-              <h2 className={styles.chartTitle}>Report Berdasarkan Classification</h2>
+              <h2 className={styles.chartTitle}>Tiket Berdasarkan Nama Bagian</h2>
               <AreaChart width={320} height={260} data={classData}>
                 <XAxis dataKey="classification" />
                 <YAxis />
@@ -213,7 +206,7 @@ export default function DashboardPage() {
 
             {/* ✅ CHART 4 → **LineChart asli** */}
             <div className={styles.chartCard}>
-              <h2 className={styles.chartTitle}>Tren Report (Line Chart)</h2>
+              <h2 className={styles.chartTitle}>Tren Report per Month</h2>
               <LineChart width={320} height={260} data={monthlyData}>
                 <XAxis dataKey="month" />
                 <YAxis />

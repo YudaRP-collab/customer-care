@@ -76,27 +76,30 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px 20px;
-  font-size: 0.95rem;
-  background: none;
+  padding: 0.6rem 0.8rem; /* samakan dengan dashboard */
+  width: 100%;             /* full width */
   border: none;
-  color: #fff;
-  text-align: left;
+  background-color: transparent;
+  color: #ffffff;
+  border-radius: 8px;      /* samakan dengan dashboard */
   cursor: pointer;
-  transition: all 0.3s ease;
+  font-size: 14px;         /* samakan dengan dashboard */
+  text-align: left;
+  transition: background-color 0.2s ease;
 }
 
-.menuItem:hover, 
+
+.menuItem:hover {
+  background-color: #ff4d00;
+}
 .menuItem.active {
-  background: #ff4D00;
+  background-color: #ff4d00;
 }
-
 .active {
-  background: rgba(255, 255, 255, 0.25);
-  font-weight: 600;
+  background-color: #ff4d00;
 }
 
-/* === PROFILE & LOGOUT === */
+
 .profileSection {
   display: flex;
   flex-direction: column;
@@ -109,7 +112,7 @@
   align-items: center;
   gap: 8px;
   color: #fff;
-  background: none;
+  background: #ff4D00;
   border: none;
   padding: 8px 0;
   font-size: 0.9rem;
@@ -310,10 +313,10 @@
   margin-right: 5px;
 }
 .editBtn {
-  background: #ff4d00;
+  background: #00b40f;
 }
 .editBtn:hover {
-  background: #d97706;
+  background: #7ed906;
 }
 .saveBtn {
   background: #0098b0;
@@ -321,6 +324,28 @@
 .saveBtn:hover {
   background: #007b94;
 }
+
+.deleteBtn {
+  background: #ff3b30;
+  color: #ffffff;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 12px;          /* ✅ enak buat teks */
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.1s ease;
+  margin-top: 5px;
+}
+
+.deleteBtn:hover {
+  background: #ff624f;
+}
+
+.deleteBtn:active {
+  transform: scale(0.97);
+}
+
 
 /* === OVERLAY (MOBILE) === */
 .overlay {

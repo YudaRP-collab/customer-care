@@ -193,7 +193,7 @@ export default function UserManagementPage() {
             onClick={() => router.push("/dashboard/faqs")}
           >
             <HelpCircle size={18} />
-            <span>FAQs</span>
+            <span>FAQ</span>
           </button>
 
           <button
@@ -266,7 +266,7 @@ export default function UserManagementPage() {
               <option value="operator">Operator</option>
             </select>
             <button onClick={handleAddUser} disabled={loading}>
-              {loading ? "Menyimpan..." : "Tambah"}
+              {loading ? "Menyimpan..." : "Tambah Baru"}
             </button>
           </div>
 
